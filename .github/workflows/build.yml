@@ -1,0 +1,51 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Validate repository
+        run: python3 tools/verify_repo.py
+      - name: Build
+        run: gradle --no-daemon clean build --stacktrace
+      - name: Verify built release JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n "s/^[[:space:]]*version[[:space:]]*=[[:space:]]*'\([^']*\)'.*/\1/p" build.gradle | head -n 1)"
+          test -n "$version"
+          jar="build/libs/improved-numismatic-purse-ui-${version}.jar"
+          sources="build/libs/improved-numismatic-purse-ui-${version}-sources.jar"
+          test -s "$jar"
+          test -s "$sources"
+          unzip -t "$jar" >/dev/null
+          unzip -p "$jar" fabric.mod.json | grep -Fq "\"version\": \"${version}\""
+          unzip -Z1 "$jar" | grep -Fq 'improved_numismatic_purse_ui.mixins.json'
+          unzip -Z1 "$jar" | grep -Fq 'assets/improved_numismatic_purse_ui/owo_ui/purse.xml'
+      - name: Upload verified build
+        uses: actions/upload-artifact@v4
+        with:
+          name: improved-numismatic-purse-ui-${{ github.sha }}
+          path: |
+            build/libs/*.jar
+            README.md
+            CHANGELOG.md
+            release/*.md
+          if-no-files-found: error

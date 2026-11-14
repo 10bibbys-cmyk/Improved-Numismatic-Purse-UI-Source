@@ -1,0 +1,147 @@
+<owo-ui xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/wisp-forest/owo-lib/1.20/owo-ui.xsd">
+    <templates>
+
+        <template name="button">
+            <button>
+                <sizing>
+                    <horizontal method="fixed">11</horizontal>
+                    <vertical method="fixed">13</vertical>
+                </sizing>
+                <renderer>
+                    <texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="62" v="0"
+                             texture-width="128" texture-height="64"/>
+                </renderer>
+            </button>
+        </template>
+
+        <template name="popup">
+            <stack-layout>
+                <children>
+                    <label>
+                        <text>Purse</text>
+                        <shadow>true</shadow>
+                        <positioning type="absolute">49,6</positioning>
+                    </label>
+
+                    <label>
+                        <text>Available</text>
+                        <shadow>true</shadow>
+                        <positioning type="absolute">7,20</positioning>
+                    </label>
+
+                    <item>
+                        <item>numismatic-overhaul:gold_coin</item>
+                        <positioning type="absolute">7,29</positioning>
+                    </item>
+                    <label><text>Gold</text><positioning type="absolute">27,33</positioning></label>
+                    <label id="available-gold-count"><text>0</text><positioning type="absolute">96,33</positioning></label>
+
+                    <item>
+                        <item>numismatic-overhaul:silver_coin</item>
+                        <positioning type="absolute">7,43</positioning>
+                    </item>
+                    <label><text>Silver</text><positioning type="absolute">27,47</positioning></label>
+                    <label id="available-silver-count"><text>0</text><positioning type="absolute">96,47</positioning></label>
+
+                    <item>
+                        <item>numismatic-overhaul:bronze_coin</item>
+                        <positioning type="absolute">7,57</positioning>
+                    </item>
+                    <label><text>Bronze</text><positioning type="absolute">27,61</positioning></label>
+                    <label id="available-bronze-count"><text>0</text><positioning type="absolute">96,61</positioning></label>
+
+                    <label>
+                        <text>Withdraw</text>
+                        <shadow>true</shadow>
+                        <positioning type="absolute">7,78</positioning>
+                    </label>
+
+                    <item>
+                        <item>numismatic-overhaul:gold_coin</item>
+                        <positioning type="absolute">7,88</positioning>
+                    </item>
+                    <label><text>Gold</text><positioning type="absolute">27,92</positioning></label>
+                    <label id="gold-count"><text>0</text><positioning type="absolute">74,92</positioning></label>
+
+                    <item>
+                        <item>numismatic-overhaul:silver_coin</item>
+                        <positioning type="absolute">7,102</positioning>
+                    </item>
+                    <label><text>Silver</text><positioning type="absolute">27,106</positioning></label>
+                    <label id="silver-count"><text>0</text><positioning type="absolute">74,106</positioning></label>
+
+                    <item>
+                        <item>numismatic-overhaul:bronze_coin</item>
+                        <positioning type="absolute">7,116</positioning>
+                    </item>
+                    <label><text>Bronze</text><positioning type="absolute">27,120</positioning></label>
+                    <label id="bronze-count"><text>0</text><positioning type="absolute">74,120</positioning></label>
+
+                    <!-- Lowered to sit on the same visual line as the denomination text -->
+                    <button id="gold-increment">
+                        <sizing><horizontal method="fixed">9</horizontal><vertical method="fixed">5</vertical></sizing>
+                        <positioning type="absolute">88,93</positioning>
+                        <renderer><texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="37" v="24" texture-width="128" texture-height="64"/></renderer>
+                    </button>
+                    <button id="gold-decrement">
+                        <sizing><horizontal method="fixed">9</horizontal><vertical method="fixed">5</vertical></sizing>
+                        <positioning type="absolute">99,93</positioning>
+                        <renderer><texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="46" v="24" texture-width="128" texture-height="64"/></renderer>
+                    </button>
+
+                    <button id="silver-increment">
+                        <sizing><horizontal method="fixed">9</horizontal><vertical method="fixed">5</vertical></sizing>
+                        <positioning type="absolute">88,107</positioning>
+                        <renderer><texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="37" v="24" texture-width="128" texture-height="64"/></renderer>
+                    </button>
+                    <button id="silver-decrement">
+                        <sizing><horizontal method="fixed">9</horizontal><vertical method="fixed">5</vertical></sizing>
+                        <positioning type="absolute">99,107</positioning>
+                        <renderer><texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="46" v="24" texture-width="128" texture-height="64"/></renderer>
+                    </button>
+
+                    <button id="bronze-increment">
+                        <sizing><horizontal method="fixed">9</horizontal><vertical method="fixed">5</vertical></sizing>
+                        <positioning type="absolute">88,121</positioning>
+                        <renderer><texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="37" v="24" texture-width="128" texture-height="64"/></renderer>
+                    </button>
+                    <button id="bronze-decrement">
+                        <sizing><horizontal method="fixed">9</horizontal><vertical method="fixed">5</vertical></sizing>
+                        <positioning type="absolute">99,121</positioning>
+                        <renderer><texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="46" v="24" texture-width="128" texture-height="64"/></renderer>
+                    </button>
+
+                    <!-- Take-out label and original extraction arrow share one row -->
+                    <label>
+                        <text>Take out</text>
+                        <positioning type="absolute">48,134</positioning>
+                    </label>
+                    <button id="extract-button">
+                        <sizing>
+                            <horizontal method="fixed">24</horizontal>
+                            <vertical method="fixed">8</vertical>
+                        </sizing>
+                        <positioning type="absolute">88,134</positioning>
+                        <renderer>
+                            <texture texture="numismatic-overhaul:textures/gui/purse_widget.png" u="37" v="0"
+                                     texture-width="128" texture-height="64"/>
+                        </renderer>
+                    </button>
+                </children>
+
+                <sizing>
+                    <horizontal method="fixed">124</horizontal>
+                    <vertical method="fixed">148</vertical>
+                </sizing>
+
+                <margins>
+                    <left>-55</left>
+                    <top>15</top>
+                </margins>
+
+                <surface><panel/></surface>
+            </stack-layout>
+        </template>
+    </templates>
+</owo-ui>

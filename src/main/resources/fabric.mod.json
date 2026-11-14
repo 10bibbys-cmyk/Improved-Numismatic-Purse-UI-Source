@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "improved_numismatic_purse_ui",
+  "version": "1.0.1.1",
+  "name": "Improved Numismatic Purse UI",
+  "description": "A clearer purse interface for Numismatic Overhaul with a live Gold, Silver and Bronze balance and an improved withdrawal layout.",
+  "environment": "client",
+  "mixins": [
+    "improved_numismatic_purse_ui.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "fabric-api": "*",
+    "minecraft": "1.20.1",
+    "numismatic-overhaul": "0.2.18+1.20",
+    "owo": "0.11.2+1.20"
+  }
+}
